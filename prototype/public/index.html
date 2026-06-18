@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Attendance Prototype</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🎥 Attendance Tracker <span class="tag">prototype</span></h1>
+      <nav>
+        <button data-tab="enroll" class="active">1 · Enroll</button>
+        <button data-tab="meeting">2 · Live Meeting</button>
+      </nav>
+      <span id="status" class="status">loading models…</span>
+    </header>
+
+    <main>
+      <!-- ENROLL -->
+      <section id="enroll" class="tab active">
+        <div class="col">
+          <video id="enrollVideo" autoplay playsinline muted></video>
+          <div class="row">
+            <input id="enrollName" placeholder="Person's name" />
+            <button id="captureBtn" disabled>Capture &amp; Enroll</button>
+          </div>
+          <p id="enrollMsg" class="muted"></p>
+        </div>
+        <div class="col">
+          <h3>Enrolled people</h3>
+          <ul id="peopleList" class="people"></ul>
+        </div>
+      </section>
+
+      <!-- LIVE MEETING -->
+      <section id="meeting" class="tab">
+        <div class="col">
+          <video id="meetingVideo" autoplay playsinline muted></video>
+          <div class="row">
+            <button id="startBtn">Start / Reset meeting</button>
+            <button id="liveBtn" disabled>Go live ▶</button>
+            <span id="liveBadge" class="badge off">idle</span>
+          </div>
+          <p id="recogMsg" class="muted"></p>
+        </div>
+        <div class="col">
+          <h3>Live attendance</h3>
+          <table class="roster">
+            <thead><tr><th>Name</th><th>Status</th><th>Duration</th><th>Seen</th></tr></thead>
+            <tbody id="rosterBody">
+              <tr><td colspan="4" class="muted">No one recognized yet…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/vendor/face-api.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

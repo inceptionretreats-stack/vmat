@@ -1,0 +1,29 @@
+{
+  "name": "attendance-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-Powered Virtual Meeting Attendance Tracker for Google Meet",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:infra": "docker-compose up -d mongo redis rabbitmq",
+    "dev:auth": "npm run dev -w @att/auth-service",
+    "dev:meeting": "npm run dev -w @att/meeting-service",
+    "dev:gateway": "npm run dev -w @att/api-gateway",
+    "dev:engine": "npm run dev -w @att/attendance-engine",
+    "dev:web": "npm run dev -w @att/web",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "tsc -b"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^11.2.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}

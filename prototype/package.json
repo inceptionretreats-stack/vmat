@@ -1,0 +1,15 @@
+{
+  "name": "attendance-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "No-auth face-recognition attendance prototype (self-contained)",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@vladmandic/face-api": "^1.7.15",
+    "express": "^4.21.1",
+    "socket.io": "^4.8.0"
+  }
+}
